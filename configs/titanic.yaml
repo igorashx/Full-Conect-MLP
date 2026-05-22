@@ -1,0 +1,30 @@
+dataset:
+  split: train
+  validation_size: 0.15
+  test_size: 0.15
+  random_state: 42
+  max_examples: null
+  verify_ssl: false
+  categorical_numeric_threshold: 12
+  high_cardinality_threshold: 20
+  drop_missing_ratio: 0.6
+  drop_columns: [boat, body, cabin, home.dest, name, ticket]
+
+model:
+  hidden_layers: [64, 32]
+  hidden_activation: relu
+  output_activation: sigmoid
+  dropout_rate: 0.2
+
+training:
+  optimizer: adam
+  learning_rate: 0.001
+  loss: binary_crossentropy
+  metrics: [accuracy, precision, recall, f1, auc]
+  epochs: 40
+  batch_size: 32
+  patience: 8
+  verbose: 1
+  seed: 42
+
+output_dir: outputs/titanic

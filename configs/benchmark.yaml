@@ -1,0 +1,53 @@
+dataset_names:
+  - titanic
+  - breast_cancer
+  - wine
+  - diabetes
+  - mnist
+  - fashion_mnist
+  - cifar10
+
+seeds: [42]
+validation_size: 0.15
+test_size: 0.15
+include_optional: false
+continue_on_error: true
+output_dir: outputs/benchmark
+
+max_examples_overrides: {}
+
+architecture_presets:
+  tabular_classification:
+    hidden_layers: [64, 32]
+    hidden_activation: relu
+    dropout_rate: 0.2
+    optimizer: adam
+    learning_rate: 0.001
+    epochs: 35
+    batch_size: 32
+    patience: 8
+    verbose: 0
+  regression:
+    hidden_layers: [64, 32]
+    hidden_activation: relu
+    dropout_rate: 0.1
+    optimizer: adam
+    learning_rate: 0.001
+    epochs: 40
+    batch_size: 32
+    patience: 8
+    verbose: 0
+  image_classification:
+    hidden_layers: [256, 128]
+    hidden_activation: relu
+    dropout_rate: 0.3
+    optimizer: adam
+    learning_rate: 0.001
+    epochs: 16
+    batch_size: 128
+    patience: 6
+    verbose: 0
+
+export:
+  csv: true
+  html: true

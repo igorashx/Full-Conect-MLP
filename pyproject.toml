@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "full-connect-mlp"
+version = "0.1.0"
+description = "TensorFlow implementation of classic and extended fully-forward-connected MLP architectures"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "GitHub Copilot"}
+]
+dependencies = [
+  "tensorflow==2.16.2",
+  "tensorflow-datasets==4.9.6",
+  "importlib-resources==6.4.5",
+  "numpy==1.26.4",
+  "pandas==2.2.2",
+  "scikit-learn==1.5.1",
+  "PyYAML==6.0.2",
+  "matplotlib==3.9.2",
+  "ipykernel==6.29.5"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.2"
+]
+
+[project.scripts]
+compare-titanic = "full_connect_mlp.experiments.compare_titanic:main"
+benchmark-suite = "full_connect_mlp.experiments.benchmark:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: exercises TensorFlow Datasets and end-to-end training"
+]

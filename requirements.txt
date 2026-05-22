@@ -1,0 +1,10 @@
+tensorflow==2.16.2
+tensorflow-datasets==4.9.6
+importlib-resources==6.4.5
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+PyYAML==6.0.2
+matplotlib==3.9.2
+ipykernel==6.29.5
+pytest==8.3.2
